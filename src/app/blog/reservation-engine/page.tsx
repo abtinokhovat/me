@@ -255,6 +255,27 @@ function AbandonRow({ kind, step }: { kind: "naive" | "zset"; step: number }) {
 
 function Demo2Abandon() {
   const [step, setStep] = useState(0);
+  const [running, setRunning] = useState(false);
+  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const run = useCallback(() => {
+    if (running) return;
+    setRunning(true); setStep(0);
+    if (timer.current) clearInterval(timer.current);
+    timer.current = setInterval(() => {
+      setStep(s => {
+        const next = s + 1;
+        if (next >= STEPPER_STEPS.length - 1) {
+          clearInterval(timer.current!); setRunning(false);
+          return STEPPER_STEPS.length - 1;
+        }
+        return next;
+      });
+    }, 900);
+  }, [running]);
+
+  useEffect(() => () => { if (timer.current) clearInterval(timer.current); }, []);
+
   return (
     <DemoWrap>
       <NarrowWrap>
@@ -275,8 +296,11 @@ function Demo2Abandon() {
           </Callout>
         </div>
         {/* Stepper from design system */}
-        <div style={{ marginBottom: "24px" }}>
-          <Stepper steps={STEPPER_STEPS} value={step} onChange={setStep} />
+        <div style={{ display: "flex", gap: "14px", alignItems: "center", marginBottom: "24px", flexWrap: "wrap" }}>
+          <div style={{ flex: "1 1 320px" }}>
+            <Stepper steps={STEPPER_STEPS} value={step} onChange={setStep} />
+          </div>
+          <Button size="sm" onClick={run} disabled={running}>▶ Run</Button>
         </div>
       </NarrowWrap>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", gap: "18px" }}>
@@ -453,6 +477,23 @@ function Demo4Lifecycle() {
   });
   const reset = () => setLife({ remaining:10, members:[], hash:{}, log:["— booth idle · 10 in stock —"], pulse:"" });
 
+  const [running, setRunning] = useState(false);
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  const run = () => {
+    if (running) return;
+    timers.current.forEach(clearTimeout);
+    setRunning(true);
+    setLife({ remaining: 10, members: [], hash: {}, log: ["— booth idle · 10 in stock —"], pulse: "" });
+    timers.current = [
+      setTimeout(reserve, 700),
+      setTimeout(redeem, 1900),
+      setTimeout(() => setRunning(false), 2500),
+    ];
+  };
+
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
   function KeyCard({ title, accent, pulse, children }: {
     title: string; accent: string; pulse: boolean; children: React.ReactNode;
   }) {
@@ -488,7 +529,8 @@ function Demo4Lifecycle() {
           </Callout>
         </div>
         <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginBottom: "20px" }}>
-          <Button onClick={reserve}>Reserve 2</Button>
+          <Button onClick={run} disabled={running}>▶ Run</Button>
+          <Button variant="secondary" onClick={reserve}>Reserve 2</Button>
           <Button variant="ghost" onClick={redeem} style={{ color: T.green, background: "transparent" }}>Redeem (Pay)</Button>
           <Button variant="secondary" onClick={release}>Release (Cancel)</Button>
           <Button variant="ghost" onClick={reset}>Reset</Button>
