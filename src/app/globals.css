@@ -1,0 +1,183 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap");
+@import "tailwindcss";
+
+/* ============ ENCORE TRACING DESIGN SYSTEM TOKENS ============ */
+:root {
+  /* Paper surfaces */
+  --paper:        #F1EFE6;
+  --paper-card:   #FBFAF5;
+  --paper-sunk:   #E7E3D6;
+
+  /* Ink */
+  --ink:          #16150E;
+  --ink-mut:      #605E50;
+  --ink-faint:    #8B8979;
+
+  /* Hairlines */
+  --line:         rgba(22,21,14,.12);
+  --line-soft:    rgba(22,21,14,.07);
+
+  /* Accents */
+  --coral:        #E2553D;
+  --coral-press:  #C5462F;
+  --coral-tint:   #F7E4DD;
+  --violet:       #5B57E0;
+  --violet-tint:  #E5E4FB;
+  --amber:        #E0A23A;
+  --amber-tint:   rgba(224,162,58,.14);
+  --green:        #2FA35F;
+  --green-tint:   rgba(47,163,95,.12);
+
+  /* Code world */
+  --code-bg:      #16161C;
+  --code-card:    #1D1D25;
+  --code-sunk:    #121218;
+  --code-ink:     #E7E7EC;
+  --code-mut:     #9A9AA8;
+  --code-line:    rgba(255,255,255,.09);
+
+  /* Syntax */
+  --syn-key:  #C792EA;
+  --syn-str:  #B6E07F;
+  --syn-fn:   #82AAFF;
+  --syn-num:  #F0936A;
+  --syn-com:  #6A6E7E;
+  --syn-punc: #7FD6E8;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body:    'Hanken Grotesk', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* Spacing */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+
+  /* Radius */
+  --radius-xs: 4px; --radius-sm: 6px; --radius-md: 8px;
+  --radius-lg: 12px; --radius-pill: 999px;
+
+  /* Effects */
+  --shadow-card:  0 1px 3px rgba(0,0,0,.08);
+  --shadow-lift:  0 12px 28px rgba(22,21,14,.10);
+  --shadow-pop:   0 8px 24px rgba(22,21,14,.14);
+  --ease:         .15s ease;
+  --ease-move:    .2s ease;
+  --focus-ring:   0 0 0 3px var(--coral-tint);
+
+  /* Semantic aliases */
+  --bg-page:      var(--paper);
+  --surface-card: var(--paper-card);
+  --text-strong:  var(--ink);
+  --text-body:    var(--ink);
+  --text-muted:   var(--ink-mut);
+  --text-faint:   var(--ink-faint);
+  --border:       var(--line);
+  --action:       var(--coral);
+  --link:         var(--violet);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--coral-tint); color: var(--ink); }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--paper-sunk); }
+::-webkit-scrollbar-thumb { background: rgba(22,21,14,.2); border-radius: 3px; }
+
+/* ============ PROSE (MDX body) ============ */
+.prose {
+  color: var(--ink);
+  max-width: 72ch;
+  font-size: 18px;
+  line-height: 1.7;
+}
+.prose h1, .prose h2, .prose h3, .prose h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -.01em;
+  line-height: 1.2;
+  margin-top: 2em;
+  margin-bottom: .75em;
+}
+.prose h1 { font-size: 2rem; margin-top: 0; letter-spacing: -.025em; }
+.prose h2 { font-size: 1.4rem; border-bottom: 1px solid var(--line); padding-bottom: .4em; }
+.prose h3 { font-size: 1.1rem; }
+.prose p { margin: 1.2em 0; color: var(--ink-mut); }
+.prose a { color: var(--violet); text-decoration: none; border-bottom: 1px solid var(--violet-tint); }
+.prose a:hover { border-color: var(--violet); }
+.prose strong { color: var(--ink); font-weight: 600; }
+.prose em { font-style: italic; }
+.prose code {
+  font-family: var(--font-mono);
+  font-size: .875em;
+  background: var(--paper-sunk);
+  color: var(--coral-press);
+  border-radius: var(--radius-xs);
+  padding: .15em .4em;
+}
+.prose pre {
+  background: var(--code-bg);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  overflow-x: auto;
+  margin: 1.5em 0;
+}
+.prose pre code {
+  background: none;
+  color: var(--code-ink);
+  padding: 0;
+  font-size: .875rem;
+  line-height: 1.7;
+}
+.prose blockquote {
+  border-left: 3px solid var(--coral);
+  margin: 1.5em 0;
+  padding: .5em 1.25em;
+  background: var(--coral-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.prose blockquote p { color: var(--ink); margin: 0; }
+.prose ul, .prose ol { padding-left: 1.5em; color: var(--ink-mut); }
+.prose li { margin: .4em 0; }
+.prose hr { border: none; border-top: 1px solid var(--line); margin: 2.5em 0; }
+.prose img { border-radius: var(--radius-lg); border: 1px solid var(--line); max-width: 100%; }
+.prose table { width: 100%; border-collapse: collapse; margin: 1.5em 0; }
+.prose th {
+  background: var(--paper-sunk);
+  padding: .6em 1em;
+  text-align: left;
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.prose td { padding: .6em 1em; border: 1px solid var(--line); font-size: .9rem; color: var(--ink-mut); }
+.prose tr:hover td { background: var(--paper-sunk); }
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes encSpin { to { transform: rotate(360deg); } }
+@keyframes rsrvShake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-3px)} 40%{transform:translateX(3px)} 60%{transform:translateX(-2px)} 80%{transform:translateX(2px)} }
+@keyframes rsrvSweep { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+
+.fade-up { animation: fadeUp .5s ease both; }
+.delay-1 { animation-delay: .1s; }
+.delay-2 { animation-delay: .2s; }
+.delay-3 { animation-delay: .3s; }
