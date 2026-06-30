@@ -6,6 +6,7 @@ import Tag from "@/components/Tag";
 import type { Metadata } from "next";
 import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
+import Reveal from "@/components/Reveal";
 
 export async function generateStaticParams() {
   return getAllPosts().map((p) => ({ slug: p.slug }));
@@ -32,7 +33,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         ← Blog
       </Link>
 
-      <header style={{ marginBottom: "40px" }}>
+      <header style={{ marginBottom: "40px" }} className="fade-up">
         <h1 style={{ fontFamily: "var(--font-display)", fontWeight: 700,
           fontSize: "clamp(32px,6vw,48px)", lineHeight: 1.1, letterSpacing: "-.025em",
           color: "var(--ink)", margin: "0 0 16px" }}>
@@ -59,9 +60,11 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
       <hr style={{ border: "none", borderTop: "1px solid var(--line)", marginBottom: "40px" }} />
 
-      <article className="prose">
-        <MDXRemote source={post.content} options={{ mdxOptions: { remarkPlugins: [remarkGfm], rehypePlugins: [rehypeSlug] } }} />
-      </article>
+      <Reveal>
+        <article className="prose">
+          <MDXRemote source={post.content} options={{ mdxOptions: { remarkPlugins: [remarkGfm], rehypePlugins: [rehypeSlug] } }} />
+        </article>
+      </Reveal>
     </div>
   );
 }

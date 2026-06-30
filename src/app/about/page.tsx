@@ -2,6 +2,7 @@ import { profile, workHistory, skills } from "@/lib/data";
 import SectionTitle from "@/components/SectionTitle";
 import ExperienceItem from "@/components/ExperienceItem";
 import SkillsSection from "@/components/SkillsSection";
+import Reveal from "@/components/Reveal";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "About" };
@@ -9,7 +10,7 @@ export const metadata: Metadata = { title: "About" };
 export default function AboutPage() {
   return (
     <div className="max-w-4xl mx-auto px-6 py-16">
-      <div className="mb-14">
+      <div className="mb-14 fade-up">
         <h1 style={{ fontFamily: "var(--font-display)", fontWeight: 700,
           fontSize: "clamp(36px,7vw,52px)", letterSpacing: "-.025em", color: "var(--ink)", margin: "0 0 10px" }}>
           {profile.name}
@@ -25,7 +26,7 @@ export default function AboutPage() {
       </div>
 
       {/* Contact */}
-      <section className="mb-12">
+      <Reveal className="mb-12">
         <SectionTitle>Contact</SectionTitle>
         <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
           <a href={`mailto:${profile.email}`}
@@ -48,21 +49,25 @@ export default function AboutPage() {
             </a>
           )}
         </div>
-      </section>
+      </Reveal>
 
       {/* Work history */}
       {workHistory.length > 0 && (
-        <section className="mb-12">
+        <Reveal className="mb-12">
           <SectionTitle>Experience</SectionTitle>
           <div style={{ display: "flex", flexDirection: "column", gap: "32px" }}>
-            {workHistory.map((job) => (
-              <ExperienceItem key={`${job.company}-${job.period}`} job={job} />
+            {workHistory.map((job, i) => (
+              <Reveal key={`${job.company}-${job.period}`} delay={i * 80}>
+                <ExperienceItem job={job} />
+              </Reveal>
             ))}
           </div>
-        </section>
+        </Reveal>
       )}
 
-      <SkillsSection skills={skills} />
+      <Reveal>
+        <SkillsSection skills={skills} />
+      </Reveal>
     </div>
   );
 }

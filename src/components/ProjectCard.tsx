@@ -13,7 +13,7 @@ interface Project {
 
 export default function ProjectCard({ project }: { project: Project }) {
   return (
-    <Link href={project.link} style={{ textDecoration: "none", display: "block" }}>
+    <Link href={project.link} style={{ textDecoration: "none", display: "block" }} className="group">
       <Card interactive style={{ padding: "24px" }}>
         <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: "12px" }}>
           <div>
@@ -25,7 +25,8 @@ export default function ProjectCard({ project }: { project: Project }) {
               {project.name}
             </h3>
           </div>
-          <span style={{ color: T.inkFaint, fontSize: "18px", marginTop: "2px" }}>↗</span>
+          <span style={{ color: T.inkFaint, fontSize: "18px", marginTop: "2px", display: "inline-block" }}
+            className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
         </div>
         <p style={{ fontFamily: T.fontBody, color: T.inkMut, fontSize: "14px",
           lineHeight: 1.6, margin: "0 0 16px" }}>

@@ -3,6 +3,7 @@ import { getAllPosts } from "@/lib/posts";
 import { projects, profile, skills } from "@/lib/data";
 import ProjectCard from "@/components/ProjectCard";
 import Tag from "@/components/Tag";
+import Reveal from "@/components/Reveal";
 
 export default function Home() {
   const posts = getAllPosts().slice(0, 4);
@@ -84,7 +85,11 @@ export default function Home() {
             </Link>
           </div>
           <div className="grid md:grid-cols-2 gap-4">
-            {featuredProjects.map((p) => <ProjectCard key={p.name} project={p} />)}
+            {featuredProjects.map((p, i) => (
+              <Reveal key={p.name} delay={i * 60}>
+                <ProjectCard project={p} />
+              </Reveal>
+            ))}
           </div>
         </section>
       )}
@@ -102,17 +107,19 @@ export default function Home() {
             </Link>
           </div>
           <div>
-            {posts.map((post) => (
-              <Link key={post.slug} href={`/blog/${post.slug}`} style={{ borderBottom: "1px solid var(--line-soft)", display: "flex", justifyContent: "space-between", alignItems: "baseline", padding: "14px 0", textDecoration: "none" }}
-                className="group">
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "15px", color: "var(--ink-mut)" }}
-                  className="group-hover:text-[var(--ink)] transition-colors">
-                  {post.title}
-                </span>
-                <span style={{ fontFamily: "var(--font-mono)", fontSize: "11px", color: "var(--ink-faint)", flexShrink: 0, marginLeft: "16px" }}>
-                  {post.date}
-                </span>
-              </Link>
+            {posts.map((post, i) => (
+              <Reveal key={post.slug} delay={i * 50}>
+                <Link href={`/blog/${post.slug}`} style={{ borderBottom: "1px solid var(--line-soft)", display: "flex", justifyContent: "space-between", alignItems: "baseline", padding: "14px 0", textDecoration: "none" }}
+                  className="group">
+                  <span style={{ fontFamily: "var(--font-body)", fontSize: "15px", color: "var(--ink-mut)" }}
+                    className="group-hover:text-[var(--ink)] transition-colors">
+                    {post.title}
+                  </span>
+                  <span style={{ fontFamily: "var(--font-mono)", fontSize: "11px", color: "var(--ink-faint)", flexShrink: 0, marginLeft: "16px" }}>
+                    {post.date}
+                  </span>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </section>

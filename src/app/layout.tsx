@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Nav from "@/components/Nav";
+import PageTransition from "@/components/PageTransition";
 
 export const metadata: Metadata = {
   title: { default: "Abtin Okhovat", template: "%s · Abtin Okhovat" },
@@ -12,7 +13,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body>
         <Nav />
-        <main>{children}</main>
+        <main>
+          <PageTransition>{children}</PageTransition>
+        </main>
         <footer style={{ borderTop: "1px solid var(--line)", color: "var(--ink-faint)" }}
           className="mt-24 py-8 text-center">
           <div className="max-w-4xl mx-auto px-6"

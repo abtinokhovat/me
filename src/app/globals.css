@@ -181,3 +181,32 @@ body {
 .delay-1 { animation-delay: .1s; }
 .delay-2 { animation-delay: .2s; }
 .delay-3 { animation-delay: .3s; }
+
+/* ============ VIEW TRANSITIONS (native browser navigation crossfade) ============ */
+/* Header is named in Nav.tsx via viewTransitionName: "site-header" — keep it
+   fixed in place instead of crossfading with itself on every navigation. */
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+
+/* "page-content" is the shared name PageTransition.tsx assigns to every route's
+   content, so navigations crossfade the old page out and the new one in. */
+::view-transition-group(page-content) { animation-duration: .28s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+  }
+}

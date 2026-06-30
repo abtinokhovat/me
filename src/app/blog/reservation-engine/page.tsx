@@ -5,6 +5,7 @@ import {
   Button, Tag, Callout, Card, Terminal, CodeBlock, Table,
   MetricTile, Stepper, T,
 } from "@/components/ds";
+import Reveal from "@/components/Reveal";
 
 /* ─── SHARED LAYOUT HELPERS ─────────────────────────────────────── */
 
@@ -817,7 +818,8 @@ export default function ReservationEnginePage() {
       </div>
 
       {/* Hero */}
-      <header style={{ maxWidth: "1040px", margin: "0 auto", padding: "72px 24px 28px", textAlign: "center" }}>
+      <header style={{ maxWidth: "1040px", margin: "0 auto", padding: "72px 24px 28px", textAlign: "center" }}
+        className="fade-up">
         <div style={{ fontFamily: T.fontMono, fontSize: "12px", letterSpacing: ".16em",
           textTransform: "uppercase", color: T.coral, marginBottom: "22px" }}>
           Field Notes on Concurrency
@@ -843,7 +845,7 @@ export default function ReservationEnginePage() {
       </header>
 
       {/* Intro */}
-      <section style={{ maxWidth: "720px", margin: "54px auto 0", padding: "0 24px" }}>
+      <Reveal style={{ maxWidth: "720px", margin: "54px auto 0", padding: "0 24px" }}>
         <p style={{ fontSize: "18px", lineHeight: 1.7, margin: "0 0 18px", color: T.ink }}>
           Picture a digital ticket booth. There are <strong>100 seats</strong>. When you click{" "}
           <em>Buy</em>, the booth holds a seat while you punch in your card details, then either sells
@@ -857,13 +859,13 @@ export default function ReservationEnginePage() {
           <strong style={{ color: T.green }}>Underselling</strong> — leaving seats empty because
           abandoned carts never let go — means lost revenue on the busiest day of the year.
         </p>
-      </section>
+      </Reveal>
 
-      <Demo1Race />
-      <Demo2Abandon />
+      <Reveal><Demo1Race /></Reveal>
+      <Reveal><Demo2Abandon /></Reveal>
 
       {/* Bridge */}
-      <section style={{ maxWidth: "720px", margin: "104px auto 0", padding: "0 24px" }}>
+      <Reveal style={{ maxWidth: "720px", margin: "104px auto 0", padding: "0 24px" }}>
         <EyeBrow>The Mechanism</EyeBrow>
         <h2 style={{ fontFamily: T.fontDisplay, fontWeight: 700,
           fontSize: "clamp(30px,6vw,44px)", margin: "0 0 14px", color: T.ink,
@@ -883,15 +885,15 @@ export default function ReservationEnginePage() {
           still alive?" becomes "count everything scored later than right now" — one fast range query,
           no scanning, no cleanup.
         </Callout>
-      </section>
+      </Reveal>
 
-      <Demo3Zset />
-      <Demo4Lifecycle />
-      <Demo5Threshold />
-      <Demo6Storm />
+      <Reveal><Demo3Zset /></Reveal>
+      <Reveal><Demo4Lifecycle /></Reveal>
+      <Reveal><Demo5Threshold /></Reveal>
+      <Reveal><Demo6Storm /></Reveal>
 
       {/* Outro */}
-      <section style={{ maxWidth: "720px", margin: "104px auto 0", padding: "0 24px",
+      <Reveal style={{ maxWidth: "720px", margin: "104px auto 0", padding: "0 24px",
         borderTop: `1px solid ${T.line}`, paddingTop: "40px" }}>
         <h2 style={{ fontFamily: T.fontDisplay, fontWeight: 600,
           fontSize: "clamp(26px,4vw,32px)", margin: "0 0 16px",
@@ -915,7 +917,7 @@ export default function ReservationEnginePage() {
           letterSpacing: ".16em", textTransform: "uppercase", color: T.coral }}>
           RSRV · Reservation Engine
         </div>
-      </section>
+      </Reveal>
     </div>
   );
 }
